@@ -1,17 +1,9 @@
 "use client"
 
+import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
 import { heroLinks } from "@/lib/data"
 import { CTAButton } from "./CTAButton"
-
-const workflow = [
-  "GitHub Issue",
-  "Plan",
-  "Execute",
-  "Verify",
-  "Pull Request",
-  "Memory",
-]
 
 export function Hero() {
   const reduceMotion = useReducedMotion()
@@ -62,8 +54,11 @@ export function Hero() {
             transition={{ duration: 0.55, delay: 0.26 }}
             className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
           >
-            <CTAButton href={heroLinks.resume} download external ariaLabel="Download Caio Chagas resume">
-              Download Resume
+            <CTAButton href={heroLinks.resumeEn} download ariaLabel="Download Caio Chagas resume in English">
+              Download CV EN
+            </CTAButton>
+            <CTAButton href={heroLinks.resumePt} variant="secondary" download ariaLabel="Download Caio Chagas resume in Portuguese">
+              Download CV PT
             </CTAButton>
             <CTAButton href={heroLinks.github} variant="secondary" external ariaLabel="View Caio Chagas GitHub profile">
               View GitHub
@@ -98,49 +93,55 @@ export function Hero() {
           className="relative"
         >
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-cyan-500/10 via-transparent to-violet-500/10 blur-2xl" />
-          <div className="glass panel-glow relative overflow-hidden rounded-[2rem] border border-white/12 p-6 sm:p-8">
+          <div className="glass panel-glow relative overflow-hidden rounded-[2rem] border border-white/12 p-5 sm:p-7">
             <div className="flex items-center justify-between border-b border-white/8 pb-4">
               <div>
-                <div className="text-sm font-medium text-slate-200">Agent workflow</div>
-                <div className="mt-1 text-xs text-slate-400">From issue to memory</div>
+                <div className="text-sm font-medium text-slate-200">Profile card</div>
+                <div className="mt-1 text-xs text-slate-400">Direct access to CVs in English and Portuguese</div>
               </div>
               <div className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
-                Mission control
+                Remote ready
               </div>
             </div>
 
-            <div className="mt-6 space-y-4">
-              {workflow.map((step, index) => (
-                <motion.div
-                  key={step}
-                  initial={reduceMotion ? false : { opacity: 0, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.45, delay: 0.16 + index * 0.08 }}
-                  className="flex items-center gap-4 rounded-2xl border border-white/8 bg-white/4 px-4 py-4"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full border border-cyan-400/20 bg-cyan-400/10 text-sm font-semibold text-cyan-200">
-                    {index + 1}
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-sm font-medium text-slate-100">{step}</div>
-                  </div>
-                  {index < workflow.length - 1 ? (
-                    <div className="hidden h-px flex-1 bg-gradient-to-r from-cyan-400/50 to-transparent sm:block" />
-                  ) : null}
-                </motion.div>
-              ))}
+            <div className="mt-5 overflow-hidden rounded-[1.6rem] border border-white/10 bg-slate-950/40">
+              <div className="relative aspect-[4/5] w-full">
+                <Image
+                  src="/CaioLinkedin.png"
+                  alt="Portrait of Caio Chagas"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-center"
+                />
+              </div>
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {[
-                ["Signal in", "GitHub issue or request"],
-                ["Output", "Plan, log, verification and memory"],
+                ["Languages", "English and Portuguese"],
+                ["Focus", "Backend, AI and delivery"],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-2xl border border-white/8 bg-slate-950/50 p-4">
                   <div className="text-xs uppercase tracking-[0.2em] text-slate-500">{label}</div>
                   <div className="mt-2 text-sm text-slate-200">{value}</div>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <CTAButton href={heroLinks.resumeEn} download ariaLabel="Download Caio Chagas resume in English" className="w-full justify-center">
+                CV EN
+              </CTAButton>
+              <CTAButton
+                href={heroLinks.resumePt}
+                variant="secondary"
+                download
+                ariaLabel="Download Caio Chagas resume in Portuguese"
+                className="w-full justify-center"
+              >
+                CV PT
+              </CTAButton>
             </div>
           </div>
         </motion.div>

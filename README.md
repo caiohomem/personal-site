@@ -32,12 +32,15 @@ npm run start
 3. Keep the default Next.js framework settings.
 4. Set no extra environment variables unless you add new integrations later.
 
-## Resume
+## CV downloads
 
-The site links to `/resume.pdf` from the public folder. Replace that placeholder file with the final resume PDF when ready.
+The site exposes bilingual downloads from the public folder:
+
+- `/Caio_Chagas_CV_EN.pdf`
+- `/Caio_Chagas_CV_PT.pdf`
 
 ## Content notes
 
 - The site is intentionally balanced between senior backend credibility and modern AI engineering positioning.
-- External links are configured for GitHub, LinkedIn and email contact.
+- External links are configured for GitHub, LinkedIn, email contact and CV downloads.
 - Reduced-motion support is included for accessibility.

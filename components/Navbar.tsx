@@ -1,11 +1,11 @@
 "use client"
 
+import Image from "next/image"
 import { useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { navItems, heroLinks } from "@/lib/data"
 import { CTAButton } from "./CTAButton"
-import { cn } from "@/lib/utils"
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -15,8 +15,14 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/6 bg-slate-950/70 backdrop-blur-xl">
       <div className="container flex h-20 items-center justify-between gap-4">
         <Link href="#top" className="group flex items-center gap-3" aria-label="Scroll to top">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-sm font-bold text-cyan-200 shadow-glow">
-            CC
+          <div className="relative h-11 w-11 overflow-hidden rounded-2xl border border-cyan-400/20 bg-cyan-400/10 shadow-glow">
+            <Image
+              src="/CaioLinkedin.png"
+              alt="Portrait of Caio Chagas"
+              fill
+              sizes="44px"
+              className="object-cover object-center"
+            />
           </div>
           <div className="hidden sm:block">
             <div className="text-sm font-semibold text-slate-100">Caio Chagas</div>
@@ -37,11 +43,11 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <CTAButton href={heroLinks.resume} variant="ghost" download external ariaLabel="Download resume">
-            Resume
+          <CTAButton href={heroLinks.resumeEn} variant="ghost" download ariaLabel="Download resume in English">
+            CV EN
           </CTAButton>
-          <CTAButton href={heroLinks.email} ariaLabel="Email Caio">
-            Contact
+          <CTAButton href={heroLinks.resumePt} variant="secondary" download ariaLabel="Download resume in Portuguese">
+            CV PT
           </CTAButton>
         </div>
 
@@ -80,11 +86,11 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-                <CTAButton href={heroLinks.resume} variant="ghost" download external className="w-full justify-center">
-                  Resume
+                <CTAButton href={heroLinks.resumeEn} variant="ghost" download className="w-full justify-center">
+                  CV EN
                 </CTAButton>
-                <CTAButton href={heroLinks.email} className="w-full justify-center">
-                  Contact
+                <CTAButton href={heroLinks.resumePt} variant="secondary" download className="w-full justify-center">
+                  CV PT
                 </CTAButton>
               </div>
             </div>

@@ -7,7 +7,9 @@ export const navItems = [
 ] as const
 
 export const heroLinks = {
-  resume: "/resume.pdf",
+  resume: "/Caio_Chagas_CV_EN.pdf",
+  resumeEn: "/Caio_Chagas_CV_EN.pdf",
+  resumePt: "/Caio_Chagas_CV_PT.pdf",
   github: "https://github.com/caiohomem",
   linkedin: "https://www.linkedin.com/in/caiohb/",
   email: "mailto:caio.work@gmail.com",
