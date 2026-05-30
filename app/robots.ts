@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://caiochagas.dev/sitemap.xml",
+    sitemap: "https://www.caiochagas.site/sitemap.xml",
   }
 }

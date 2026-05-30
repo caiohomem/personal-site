@@ -9,15 +9,15 @@ export const metadata: Metadata = {
   description:
     "Principal .NET Developer and Backend Tech Lead focused on AI Engineering, agentic systems, developer automation, C#/.NET, Azure and autonomous coding agents.",
   alternates: {
-    canonical: "https://caiochagas.dev",
+    canonical: "https://www.caiochagas.site",
     languages: {
-      en: "https://caiochagas.dev",
-      pt: "https://caiochagas.dev/pt",
-      "x-default": "https://caiochagas.dev",
+      en: "https://www.caiochagas.site",
+      pt: "https://www.caiochagas.site/pt",
+      "x-default": "https://www.caiochagas.site",
     },
   },
   openGraph: {
-    url: "https://caiochagas.dev",
+    url: "https://www.caiochagas.site",
     locale: "en_US",
     alternateLocale: "pt_PT",
   },
@@ -35,7 +35,7 @@ export default function Page() {
       "@type": "Person",
       name: "Caio Chagas",
       jobTitle: "Principal .NET Developer and AI Engineering Builder",
-      url: "https://caiochagas.dev",
+      url: "https://www.caiochagas.site",
       sameAs: [contactLinks.github, contactLinks.linkedin],
       description:
         "Principal .NET Developer, Backend Tech Lead and AI Engineering builder focused on agentic systems and developer automation.",
@@ -44,7 +44,7 @@ export default function Page() {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "Caio Chagas",
-      url: "https://caiochagas.dev",
+      url: "https://www.caiochagas.site",
     },
   ]
 

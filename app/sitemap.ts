@@ -5,13 +5,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: "https://caiochagas.dev",
+      url: "https://www.caiochagas.site",
       lastModified,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: "https://caiochagas.dev/pt",
+      url: "https://www.caiochagas.site/pt",
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,

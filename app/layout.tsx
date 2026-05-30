@@ -14,7 +14,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://caiochagas.dev"),
+  metadataBase: new URL("https://www.caiochagas.site"),
   title: "Caio Chagas | Principal .NET Developer & AI Engineering Builder",
   description:
     "Principal .NET Developer and Backend Tech Lead focused on AI Engineering, agentic systems, developer automation, C#/.NET, Azure and autonomous coding agents.",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Caio Chagas",
     locale: "en_US",
-    url: "https://caiochagas.dev",
+    url: "https://www.caiochagas.site",
   },
   twitter: {
     card: "summary_large_image",
