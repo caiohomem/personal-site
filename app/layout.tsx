@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google"
-import { SitePreferencesProvider } from "@/components/site-preferences"
 import "./globals.css"
 
 const spaceGrotesk = Space_Grotesk({
@@ -47,9 +46,6 @@ export const metadata: Metadata = {
     description:
       "Principal .NET Developer and Backend Tech Lead focused on AI Engineering, agentic systems, developer automation and autonomous coding agents.",
   },
-  alternates: {
-    canonical: "https://caiochagas.dev",
-  },
 }
 
 export default function RootLayout({
@@ -67,7 +63,8 @@ export default function RootLayout({
                 try {
                   const locale = localStorage.getItem('caio-site-locale');
                   const theme = localStorage.getItem('caio-site-theme');
-                  if (locale === 'pt' || locale === 'en') document.documentElement.lang = locale;
+                  const routeLocale = location.pathname.startsWith('/pt') ? 'pt' : null;
+                  if (routeLocale || locale === 'pt' || locale === 'en') document.documentElement.lang = routeLocale || locale;
                   const resolvedTheme = theme === 'light' ? 'light' : 'dark';
                   document.documentElement.dataset.theme = resolvedTheme;
                   document.documentElement.classList.toggle('theme-light', resolvedTheme === 'light');
@@ -78,9 +75,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} bg-background text-foreground`}>
-        <SitePreferencesProvider>{children}</SitePreferencesProvider>
-      </body>
+      <body className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} bg-background text-foreground`}>{children}</body>
     </html>
   )
 }

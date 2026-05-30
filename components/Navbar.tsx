@@ -15,6 +15,9 @@ export function Navbar() {
   const { locale, setLocale, theme, toggleTheme } = useSitePreferences()
   const content = siteContent[locale]
   const themeLabel = theme === "dark" ? "Light theme" : "Dark theme"
+  const languageControlClass = "rounded-full px-3 py-2 transition-colors"
+  const activeLanguageClass = "bg-cyan-400 text-slate-950"
+  const inactiveLanguageClass = "text-slate-300 hover:text-white"
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/6 bg-slate-950/70 backdrop-blur-xl">
@@ -49,22 +52,22 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <div className="flex items-center rounded-full border border-white/10 bg-white/5 p-1 text-xs font-semibold">
-            <button
-              type="button"
+            <Link
+              href="/"
               onClick={() => setLocale("en")}
-              className={`rounded-full px-3 py-2 transition-colors ${locale === "en" ? "bg-cyan-400 text-slate-950" : "text-slate-300 hover:text-white"}`}
-              aria-pressed={locale === "en"}
+              className={`${languageControlClass} ${locale === "en" ? activeLanguageClass : inactiveLanguageClass}`}
+              aria-current={locale === "en" ? "page" : undefined}
             >
               EN
-            </button>
-            <button
-              type="button"
+            </Link>
+            <Link
+              href="/pt"
               onClick={() => setLocale("pt")}
-              className={`rounded-full px-3 py-2 transition-colors ${locale === "pt" ? "bg-cyan-400 text-slate-950" : "text-slate-300 hover:text-white"}`}
-              aria-pressed={locale === "pt"}
+              className={`${languageControlClass} ${locale === "pt" ? activeLanguageClass : inactiveLanguageClass}`}
+              aria-current={locale === "pt" ? "page" : undefined}
             >
               PT
-            </button>
+            </Link>
           </div>
 
           <button
@@ -133,20 +136,26 @@ export function Navbar() {
               ))}
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 p-2">
-                  <button
-                    type="button"
-                    onClick={() => setLocale("en")}
-                    className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${locale === "en" ? "bg-cyan-400 text-slate-950" : "text-slate-300"}`}
+                  <Link
+                    href="/"
+                    onClick={() => {
+                      setLocale("en")
+                      setOpen(false)
+                    }}
+                    className={`flex-1 rounded-xl px-3 py-2 text-center text-sm font-semibold transition-colors ${locale === "en" ? "bg-cyan-400 text-slate-950" : "text-slate-300"}`}
                   >
                     EN
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLocale("pt")}
-                    className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${locale === "pt" ? "bg-cyan-400 text-slate-950" : "text-slate-300"}`}
+                  </Link>
+                  <Link
+                    href="/pt"
+                    onClick={() => {
+                      setLocale("pt")
+                      setOpen(false)
+                    }}
+                    className={`flex-1 rounded-xl px-3 py-2 text-center text-sm font-semibold transition-colors ${locale === "pt" ? "bg-cyan-400 text-slate-950" : "text-slate-300"}`}
                   >
                     PT
-                  </button>
+                  </Link>
                 </div>
                 <button
                   type="button"

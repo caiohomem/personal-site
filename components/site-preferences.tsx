@@ -19,16 +19,24 @@ const SitePreferencesContext = createContext<SitePreferencesContextValue | null>
 const localeStorageKey = "caio-site-locale"
 const themeStorageKey = "caio-site-theme"
 
-export function SitePreferencesProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en")
+type SitePreferencesProviderProps = {
+  children: ReactNode
+  initialLocale?: Locale
+}
+
+export function SitePreferencesProvider({ children, initialLocale = "en" }: SitePreferencesProviderProps) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale)
   const [theme, setThemeState] = useState<ThemeMode>("dark")
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
+    const routeLocale: Locale | null = window.location.pathname.startsWith("/pt") ? "pt" : null
     const storedLocale = window.localStorage.getItem(localeStorageKey)
     const storedTheme = window.localStorage.getItem(themeStorageKey)
 
-    if (storedLocale === "pt" || storedLocale === "en") {
+    if (routeLocale) {
+      setLocaleState(routeLocale)
+    } else if (storedLocale === "pt" || storedLocale === "en") {
       setLocaleState(storedLocale)
     }
 
