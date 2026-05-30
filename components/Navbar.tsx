@@ -4,12 +4,17 @@ import Image from "next/image"
 import { useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { navItems, heroLinks } from "@/lib/data"
+import { heroLinks } from "@/lib/data"
 import { CTAButton } from "./CTAButton"
+import { siteContent } from "@/lib/site-content"
+import { useSitePreferences } from "./site-preferences"
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const reduceMotion = useReducedMotion()
+  const { locale, setLocale, theme, toggleTheme } = useSitePreferences()
+  const content = siteContent[locale]
+  const themeLabel = theme === "dark" ? "Light theme" : "Dark theme"
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/6 bg-slate-950/70 backdrop-blur-xl">
@@ -26,12 +31,12 @@ export function Navbar() {
           </div>
           <div className="hidden sm:block">
             <div className="text-sm font-semibold text-slate-100">Caio Chagas</div>
-            <div className="text-xs text-slate-400">Principal .NET Developer</div>
+            <div className="text-xs text-slate-400">{locale === "en" ? "Principal .NET Developer" : "Principal .NET Developer"}</div>
           </div>
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          {navItems.map((item) => (
+          {content.navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -43,6 +48,47 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <div className="flex items-center rounded-full border border-white/10 bg-white/5 p-1 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setLocale("en")}
+              className={`rounded-full px-3 py-2 transition-colors ${locale === "en" ? "bg-cyan-400 text-slate-950" : "text-slate-300 hover:text-white"}`}
+              aria-pressed={locale === "en"}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLocale("pt")}
+              className={`rounded-full px-3 py-2 transition-colors ${locale === "pt" ? "bg-cyan-400 text-slate-950" : "text-slate-300 hover:text-white"}`}
+              aria-pressed={locale === "pt"}
+            >
+              PT
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm font-medium text-slate-200 transition-colors hover:border-white/20 hover:bg-white/10"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+              {theme === "dark" ? (
+                <>
+                  <circle cx="12" cy="12" r="5.5" stroke="currentColor" strokeWidth="1.7" />
+                  <path d="M12 4.5v2.2M12 17.3v2.2M4.5 12h2.2M17.3 12h2.2M6.7 6.7l1.5 1.5M15.8 15.8l1.5 1.5M17.3 6.7l-1.5 1.5M8.2 15.8l-1.5 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                </>
+              ) : (
+                <>
+                  <path d="M15.5 12.4a5 5 0 1 1-3.9-7.9 6.5 6.5 0 1 0 3.9 7.9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                  <circle cx="17.5" cy="7.5" r="1.1" stroke="currentColor" strokeWidth="1.4" />
+                </>
+              )}
+            </svg>
+            <span className="hidden sm:inline">{themeLabel}</span>
+          </button>
+
           <CTAButton href={heroLinks.resumeEn} variant="ghost" download ariaLabel="Download resume in English">
             CV EN
           </CTAButton>
@@ -75,7 +121,7 @@ export function Navbar() {
             className="border-t border-white/6 bg-slate-950/90 md:hidden"
           >
             <div className="container flex flex-col gap-3 py-4">
-              {navItems.map((item) => (
+              {content.navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -86,6 +132,42 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 p-2">
+                  <button
+                    type="button"
+                    onClick={() => setLocale("en")}
+                    className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${locale === "en" ? "bg-cyan-400 text-slate-950" : "text-slate-300"}`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLocale("pt")}
+                    className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${locale === "pt" ? "bg-cyan-400 text-slate-950" : "text-slate-300"}`}
+                  >
+                    PT
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+                    {theme === "dark" ? (
+                      <>
+                        <circle cx="12" cy="12" r="5.5" stroke="currentColor" strokeWidth="1.7" />
+                        <path d="M12 4.5v2.2M12 17.3v2.2M4.5 12h2.2M17.3 12h2.2M6.7 6.7l1.5 1.5M15.8 15.8l1.5 1.5M17.3 6.7l-1.5 1.5M8.2 15.8l-1.5 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      </>
+                    ) : (
+                      <>
+                        <path d="M15.5 12.4a5 5 0 1 1-3.9-7.9 6.5 6.5 0 1 0 3.9 7.9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                        <circle cx="17.5" cy="7.5" r="1.1" stroke="currentColor" strokeWidth="1.4" />
+                      </>
+                    )}
+                  </svg>
+                  <span>{themeLabel}</span>
+                </button>
                 <CTAButton href={heroLinks.resumeEn} variant="ghost" download className="w-full justify-center">
                   CV EN
                 </CTAButton>

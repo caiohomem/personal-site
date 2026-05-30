@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google"
+import { SitePreferencesProvider } from "@/components/site-preferences"
 import "./globals.css"
 
 const spaceGrotesk = Space_Grotesk({
@@ -57,9 +58,28 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (() => {
+                try {
+                  const locale = localStorage.getItem('caio-site-locale');
+                  const theme = localStorage.getItem('caio-site-theme');
+                  if (locale === 'pt' || locale === 'en') document.documentElement.lang = locale;
+                  const resolvedTheme = theme === 'light' ? 'light' : 'dark';
+                  document.documentElement.dataset.theme = resolvedTheme;
+                  document.documentElement.classList.toggle('theme-light', resolvedTheme === 'light');
+                  document.documentElement.classList.toggle('theme-dark', resolvedTheme === 'dark');
+                } catch (_) {}
+              })();
+            `,
+          }}
+        />
+      </head>
       <body className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} bg-background text-foreground`}>
-        {children}
+        <SitePreferencesProvider>{children}</SitePreferencesProvider>
       </body>
     </html>
   )

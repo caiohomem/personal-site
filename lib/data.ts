@@ -171,7 +171,6 @@ export const skillGroups = [
       "Git",
       "GitHub",
       "CI/CD",
-      "TeamCity",
     ],
   },
   {

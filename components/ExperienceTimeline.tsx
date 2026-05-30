@@ -12,9 +12,10 @@ type ExperienceItem = {
 type ExperienceTimelineProps = {
   items: readonly ExperienceItem[]
   earlierCareer: readonly string[]
+  earlierCareerLabel: string
 }
 
-export function ExperienceTimeline({ items, earlierCareer }: ExperienceTimelineProps) {
+export function ExperienceTimeline({ items, earlierCareer, earlierCareerLabel }: ExperienceTimelineProps) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -48,7 +49,7 @@ export function ExperienceTimeline({ items, earlierCareer }: ExperienceTimelineP
       </div>
 
       <div className="mt-6 rounded-[1.6rem] border border-white/10 bg-white/4 p-5">
-        <p className="text-sm uppercase tracking-[0.25em] text-slate-500">Earlier Career</p>
+        <p className="text-sm uppercase tracking-[0.25em] text-slate-500">{earlierCareerLabel}</p>
         <p className="mt-3 text-sm leading-7 text-slate-300">
           {earlierCareer.join(" • ")}
         </p>
